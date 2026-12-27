@@ -11,7 +11,7 @@ API_HASH = os.environ["API_HASH"]
 SESSION_STRING = os.environ["SESSION_STRING"]
 
 # ========== EDIT THESE TWO LINES ==========
-FILE_URL = "https://hajifirouz38.cdn.asset.aparat.com/aparat-video/9c4ac470ca2beb4b5bf114a328a46e5067813880-360p.mp4?wmsAuthSign=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjYxY2I2NzA1NmQ2ZjcwMDFkNTQyMGFjYTkwMjE3YWVjIiwiZXhwIjoxNzk4MzgzNDI5LCJpc3MiOiJTYWJhIElkZWEgR1NJRyJ9.82Kvnn_KNME3LcZdx7Y-GkP_65s3Ron3R8w4RYBEx20"
+FILE_URL = "https://cdn.maktabkhooneh.org/videos/hq49184810219622351771139171.mp4?expire=1798371360&token=7c4042077c4e1a8ace918efe05fbeb31&md5=fEBCB3xOGorOkY7-BfvrMQ=="
 TARGET_CHANNEL = "MaktabKhoonehDB"
 # ==========================================
 
