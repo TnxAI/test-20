@@ -57,7 +57,6 @@ async def upload_to_telegram(client: TelegramClient, file_path: str, target: str
                 client.upload_file(
                     file_path,
                     part_size_kb=256,
-                    timeout=120,
                 ),
                 timeout=600,  # 10 minutes per attempt
             )
