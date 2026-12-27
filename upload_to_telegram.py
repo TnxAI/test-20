@@ -11,7 +11,7 @@ API_HASH = os.environ["API_HASH"]
 SESSION_STRING = os.environ["SESSION_STRING"]
 
 # ========== EDIT THESE TWO LINES ==========
-FILE_URL = "https://cdn.maktabkhooneh.org/videos/hq49184810219622351771139171.mp4?expire=1798371360&token=7c4042077c4e1a8ace918efe05fbeb31&md5=fEBCB3xOGorOkY7-BfvrMQ=="
+FILE_URL = "https://cdn.maktabkhooneh.org/videos/hq42186033708604331771140291.mp4?expire=1798376184&token=06d1ca014b835a46e6c6d19638a4c39e&md5=BtHKAUuDWkbmxtGWOKTDng=="
 TARGET_CHANNEL = "MaktabKhoonehDB"
 # ==========================================
 
