@@ -1,0 +1,36 @@
+name: Generate Telegram Session
+
+on:
+  workflow_dispatch:
+    inputs:
+      phone_number:
+        description: "Your phone number (e.g. +989123456789)"
+        required: true
+        type: string
+
+jobs:
+  login:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --progress-bar off telethon requests
+
+      - name: Run session generator
+        env:
+          PYTHONUNBUFFERED: "1"
+          API_ID: ${{ secrets.API_ID }}
+          API_HASH: ${{ secrets.API_HASH }}
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          PHONE_NUMBER: ${{ inputs.phone_number }}
+          # اگر رمز دومرحله‌ای دارید این خط را فعال و در Secrets ذخیره کنید:
+          # TWO_FA_PASSWORD: ${{ secrets.TWO_FA_PASSWORD }}
+        run: python -u generate_session.py
