@@ -49,25 +49,35 @@ async def upload_to_telegram(client: TelegramClient, file_path: str, target: str
     file_size = os.path.getsize(file_path)
     print(f"File size: {file_size / 1024 / 1024:.1f} MB")
 
-    while True:
+    max_retries = 3
+    for attempt in range(max_retries):
         try:
-            print("Uploading to Telegram...")
-            uploaded_file = await client.upload_file(
-                file_path,
-                part_size_kb=512,
+            print(f"Uploading to Telegram (attempt {attempt + 1}/{max_retries})...")
+            uploaded_file = await asyncio.wait_for(
+                client.upload_file(
+                    file_path,
+                    part_size_kb=256,
+                    timeout=120,
+                ),
+                timeout=600,  # 10 minutes per attempt
             )
-            break
+            await client.send_file(
+                target,
+                file=uploaded_file,
+                force_document=True,
+            )
+            print("Upload complete!")
+            return
         except (FloodWaitError, FloodError) as e:
-            wait_time = getattr(e, "seconds", 3)
+            wait_time = getattr(e, "seconds", 5)
             print(f"Rate limited, waiting {wait_time} seconds before retry...")
             await asyncio.sleep(wait_time)
-
-    await client.send_file(
-        target,
-        file=uploaded_file,
-        force_document=True,
-    )
-    print("Upload complete!")
+        except (asyncio.TimeoutError, ConnectionError) as e:
+            print(f"Attempt {attempt + 1} failed: {e}")
+            if attempt < max_retries - 1:
+                await asyncio.sleep(5 * (attempt + 1))
+            else:
+                raise
 
 
 # ========== 4. MAIN ==========
