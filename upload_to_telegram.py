@@ -1,29 +1,30 @@
 import asyncio
 import os
-import sys
 import requests
 from telethon import TelegramClient
 from telethon.tl.types import InputMediaDocument
 from telethon.errors import FloodWaitError, FloodError
 
 # ========== 1. CONFIGURATION ==========
-# Read secrets from environment variables (recommended for GitHub).
-# You can also hardcode them locally, but NEVER commit real credentials.
-API_ID = int(os.environ.get("TG_API_ID", "12345678"))
-API_HASH = os.environ.get("TG_API_HASH", "your_api_hash_here")
-PHONE = os.environ.get("TG_PHONE", "+8613800000000")
-SESSION_NAME = os.environ.get("TG_SESSION_NAME", "my_upload_session")
+# Secrets come from GitHub Actions Secrets (exact names: API_ID, API_HASH, PHONE)
+API_ID = int(os.environ["API_ID"])
+API_HASH = os.environ["API_HASH"]
+PHONE = os.environ["PHONE"]
 
-# The file URL to download and upload.
-# You can edit this line directly, or set the FILE_URL environment variable.
-FILE_URL = os.environ.get("FILE_URL", "https://example.com/your-1gb-file.mp4")
+# Session file name (saved in the runner workspace, not committed)
+SESSION_NAME = "my_upload_session"
 
-# Target channel username (without @) or a numeric chat_id.
+# ========== EDIT THESE TWO LINES ==========
+# Put your file URL here directly.
+FILE_URL = "https://example.com/your-1gb-file.mp4"
+
+# Target channel username (without @) or numeric chat_id.
 # Example: "my_channel" or "-1001234567890"
-TARGET_CHANNEL = os.environ.get("TG_TARGET_CHANNEL", "my_channel")
+TARGET_CHANNEL = "my_channel"
+# ==========================================
 
 # Local filename used for the downloaded file.
-LOCAL_FILENAME = os.environ.get("LOCAL_FILENAME", "downloaded_file.mp4")
+LOCAL_FILENAME = "downloaded_file.mp4"
 
 
 # ========== 2. DOWNLOAD FILE ==========
