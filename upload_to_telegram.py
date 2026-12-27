@@ -61,7 +61,7 @@ async def upload_to_telegram(client: TelegramClient, file_path: str, target: str
             print("Uploading to Telegram...")
             uploaded_file = await client.upload_file(
                 file_path,
-                part_size_kb=512 * 1024,
+                part_size_kb=512,
             )
             break
         except (FloodWaitError, FloodError) as e:
