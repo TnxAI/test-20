@@ -5,28 +5,21 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 from telethon.errors import FloodWaitError, FloodError
 
-# ========== 1. CONFIGURATION ==========
 API_ID = int(os.environ["API_ID"])
 API_HASH = os.environ["API_HASH"]
 SESSION_STRING = os.environ["SESSION_STRING"]
 
-# ========== EDIT THESE TWO LINES ==========
-FILE_URL = "https://cdn.maktabkhooneh.org/videos/hq42186033708604331771140291.mp4?expire=1798376184&token=06d1ca014b835a46e6c6d19638a4c39e&md5=BtHKAUuDWkbmxtGWOKTDng=="
+FILE_URL = "لینک فایل شما"
 TARGET_CHANNEL = "MaktabKhoonehDB"
-# ==========================================
-
 LOCAL_FILENAME = "downloaded_file.mp4"
 
 
-# ========== 2. DOWNLOAD FILE ==========
 def download_file(url: str, filename: str) -> str:
     print(f"Starting download: {url}")
     response = requests.get(url, stream=True, timeout=60)
     response.raise_for_status()
-
     total_size = int(response.headers.get("content-length", 0))
     downloaded = 0
-
     with open(filename, "wb") as f:
         for chunk in response.iter_content(chunk_size=1024 * 1024):
             if chunk:
@@ -34,67 +27,58 @@ def download_file(url: str, filename: str) -> str:
                 downloaded += len(chunk)
                 if total_size > 0:
                     percent = downloaded / total_size * 100
-                    print(
-                        f"\rDownload progress: {percent:.1f}% "
-                        f"({downloaded / 1024 / 1024:.1f} MB / "
-                        f"{total_size / 1024 / 1024:.1f} MB)",
-                        end="",
-                    )
+                    print(f"\rDownload progress: {percent:.1f}% ({downloaded/1024/1024:.1f} MB / {total_size/1024/1024:.1f} MB)", end="")
     print("\nDownload complete")
     return filename
 
 
-# ========== 3. UPLOAD TO TELEGRAM ==========
-async def upload_to_telegram(client: TelegramClient, file_path: str, target: str) -> None:
+async def upload_with_retry(file_path: str, target: str) -> None:
+    """每次重试都创建全新连接，避免复用卡在重连循环中的旧连接"""
     file_size = os.path.getsize(file_path)
     print(f"File size: {file_size / 1024 / 1024:.1f} MB")
 
-    max_retries = 5
-    for attempt in range(max_retries):
+    max_attempts = 3
+    # 每次尝试的卡死超时：90秒 + 文件大小/64KB每秒
+    stall_timeout = 90 + file_size / (64 * 1024)
+
+    for attempt in range(1, max_attempts + 1):
+        client = None
         try:
-            print(f"Uploading to Telegram (attempt {attempt + 1}/{max_retries})...")
-            uploaded_file = await client.upload_file(
-                file_path,
-                part_size_kb=128,  # 从 256 降到 128，显著降低单块超时概率
+            print(f"Attempt {attempt}/{max_attempts}: connecting...")
+            client = TelegramClient(StringSession(SESSION_STRING), API_ID, API_HASH)
+            await client.connect()
+
+            print("Uploading...")
+            uploaded_file = await asyncio.wait_for(
+                client.upload_file(file_path, part_size_kb=128),
+                timeout=stall_timeout,
             )
-            await client.send_file(
-                target,
-                file=uploaded_file,
-                force_document=True,
-            )
+            await client.send_file(target, file=uploaded_file, force_document=True)
             print("Upload complete!")
             return
+
         except (FloodWaitError, FloodError) as e:
             wait_time = getattr(e, "seconds", 5)
-            print(f"Rate limited, waiting {wait_time} seconds before retry...")
+            print(f"Flood wait {wait_time}s...")
             await asyncio.sleep(wait_time)
-        except Exception as e:
-            print(f"Attempt {attempt + 1} failed: {type(e).__name__}: {e}")
-            if attempt < max_retries - 1:
-                await asyncio.sleep(5 * (attempt + 1))
+        except (asyncio.TimeoutError, ConnectionError) as e:
+            print(f"Attempt {attempt} failed: {type(e).__name__}: {e}")
+            if attempt < max_attempts:
+                await asyncio.sleep(2 if attempt == 1 else 5)
             else:
                 raise
+        finally:
+            if client is not None:
+                try:
+                    await client.disconnect()
+                except Exception:
+                    pass
 
 
-# ========== 4. MAIN ==========
 async def main() -> None:
     if not os.path.exists(LOCAL_FILENAME):
         download_file(FILE_URL, LOCAL_FILENAME)
-    else:
-        print(f"Local file already exists, skipping download: {LOCAL_FILENAME}")
-
-    client = TelegramClient(
-        StringSession(SESSION_STRING),
-        API_ID,
-        API_HASH,
-        timeout=120,  # 连接超时，不是单次请求超时
-    )
-    await client.connect()
-
-    try:
-        await upload_to_telegram(client, LOCAL_FILENAME, TARGET_CHANNEL)
-    finally:
-        await client.disconnect()
+    await upload_with_retry(LOCAL_FILENAME, TARGET_CHANNEL)
 
 
 if __name__ == "__main__":
