@@ -58,7 +58,7 @@ async def upload_to_telegram(client: TelegramClient, file_path: str, target: str
                     file_path,
                     part_size_kb=256,
                 ),
-                timeout=600,  # 10 minutes per attempt
+                timeout=600,
             )
             await client.send_file(
                 target,
@@ -86,7 +86,11 @@ async def main() -> None:
     else:
         print(f"Local file already exists, skipping download: {LOCAL_FILENAME}")
 
-    client = TelegramClient(StringSession(SESSION_STRING), API_ID, API_HASH)
+    client = TelegramClient(
+        StringSession(SESSION_STRING),
+        API_ID,
+        API_HASH,
+    )
     await client.connect()
 
     try:
