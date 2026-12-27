@@ -9,7 +9,7 @@ API_ID = int(os.environ["API_ID"])
 API_HASH = os.environ["API_HASH"]
 SESSION_STRING = os.environ["SESSION_STRING"]
 
-FILE_URL = "https://cdn.maktabkhooneh.org/videos/hq42186033708604331771140291.mp4?expire=1798376184&token=06d1ca014b835a46e6c6d19638a4c39e&md5=BtHKAUuDWkbmxtGWOKTDng=="
+FILE_URL = "https://hajifirouz40.cdn.asset.aparat.com/aparat-video/1d79cff66cd57d2aaa5da1611b0f3b2675012654-720p.mp4?wmsAuthSign=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjJlZTgyMDYxOGIwNjJlYzBiYjI1ZmUxMDg1N2ZhZjk2IiwiZXhwIjoxNzk4Mzg5MTAwLCJpc3MiOiJTYWJhIElkZWEgR1NJRyJ9.twN208A-ty6aPhAXq_gsRKOtOD0QjGryQqInMIwGHgw"
 TARGET_CHANNEL = "MaktabKhoonehDB"
 LOCAL_FILENAME = "downloaded_file.mp4"
 
