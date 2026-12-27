@@ -16,7 +16,7 @@ SESSION_NAME = "my_upload_session"
 
 # ========== EDIT THESE TWO LINES ==========
 # Put your file URL here directly.
-FILE_URL = "https://example.com/your-1gb-file.mp4"
+FILE_URL = "https://hajifirouz38.cdn.asset.aparat.com/aparat-video/9c4ac470ca2beb4b5bf114a328a46e5067813880-360p.mp4?wmsAuthSign=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjYxY2I2NzA1NmQ2ZjcwMDFkNTQyMGFjYTkwMjE3YWVjIiwiZXhwIjoxNzk4MzgzNDI5LCJpc3MiOiJTYWJhIElkZWEgR1NJRyJ9.82Kvnn_KNME3LcZdx7Y-GkP_65s3Ron3R8w4RYBEx20"
 
 # Target channel username (without @) or numeric chat_id.
 # Example: "my_channel" or "-1001234567890"
