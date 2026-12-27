@@ -20,7 +20,7 @@ FILE_URL = "https://hajifirouz38.cdn.asset.aparat.com/aparat-video/9c4ac470ca2be
 
 # Target channel username (without @) or numeric chat_id.
 # Example: "my_channel" or "-1001234567890"
-TARGET_CHANNEL = "my_channel"
+TARGET_CHANNEL = "MaktabKhoonehDB"
 # ==========================================
 
 # Local filename used for the downloaded file.
